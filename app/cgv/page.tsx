@@ -10,7 +10,7 @@ export default function Cgv() {
 
       <h2 className="mt-6 font-titre text-xl font-extrabold">1. Vendeur et clients</h2>
       <p className="mt-2">
-        Doublon est édité par [À COMPLÉTER : prénom et nom], SIRET [À COMPLÉTER].
+        Doublon est édité par [Maeva Spagnuolo], SIRET 133 161 414 000 15.
         Le service s'adresse uniquement aux professionnels (entreprises,
         associations, indépendants).
       </p>
