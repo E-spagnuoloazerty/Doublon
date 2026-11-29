@@ -8,12 +8,12 @@ export default function MentionsLegales() {
 
       <h2 className="mt-6 font-titre text-xl font-extrabold">Éditeur du site</h2>
       <p className="mt-2">
-        Doublon est édité par [À COMPLÉTER : prénom et nom], entrepreneur
+        Doublon est édité par [Maeva Spagnuolo], entrepreneur
         individuel (micro-entrepreneur).
-        <br />SIRET : [À COMPLÉTER]
-        <br />Adresse : [À COMPLÉTER]
+        <br />SIRET : [133 161 414 000 15]
+        <br />Adresse : [14 avenue du 15ème corps]
         <br />Email : ettorespagnuolo73@gmail.com
-        <br />Directeur de la publication : [À COMPLÉTER : prénom et nom]
+        <br />Directeur de la publication : [Maeva Spagnuolo]
         <br />TVA non applicable, article 293 B du Code général des impôts.
       </p>
 
