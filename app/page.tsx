@@ -1,4 +1,4 @@
-const LIEN_PAIEMENT = "https://buy.stripe.com/test_28E14g1vY1t34gTeWU5c400";
+const LIEN_PAIEMENT = "https://buy.stripe.com/28E14g1vY1t34gTeWU5c400";
 
 export default function Accueil() {
   return (
