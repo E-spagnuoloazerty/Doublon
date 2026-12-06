@@ -35,6 +35,7 @@ export default function Connexion() {
   return (
     <main className="mx-auto max-w-xl px-5 py-10">
       <a href="/" className="font-titre text-2xl font-extrabold">Doublon</a>
+      <p className="mt-2 text-xs">Diagnostic : URL {process.env.NEXT_PUBLIC_SUPABASE_URL ? "oui" : "non"} · Clé {process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ? "oui" : "non"}</p>
 
       {etat === "envoye" ? (
         <section className="mt-10">
