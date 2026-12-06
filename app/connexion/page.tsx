@@ -8,16 +8,28 @@ type Etat = "repos" | "envoi" | "envoye" | "erreur";
 export default function Connexion() {
   const [email, setEmail] = useState("");
   const [etat, setEtat] = useState<Etat>("repos");
+  const [detail, setDetail] = useState("");
 
   async function envoyer(e: React.FormEvent) {
     e.preventDefault();
     setEtat("envoi");
-    const supabase = creerClient();
-    const { error } = await supabase.auth.signInWithOtp({
-      email,
-      options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
-    });
-    setEtat(error ? "erreur" : "envoye");
+    setDetail("");
+    try {
+      const supabase = creerClient();
+      const { error } = await supabase.auth.signInWithOtp({
+        email,
+        options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
+      });
+      if (error) {
+        setDetail(error.message);
+        setEtat("erreur");
+      } else {
+        setEtat("envoye");
+      }
+    } catch (err) {
+      setDetail(err instanceof Error ? err.message : String(err));
+      setEtat("erreur");
+    }
   }
 
   return (
@@ -67,11 +79,15 @@ export default function Connexion() {
             </button>
           </form>
           {etat === "erreur" && (
-            <p className="mt-4 rounded-md bg-trait p-4">
-              L'envoi n'a pas fonctionné. Vérifiez l'adresse et réessayez dans
-              une minute. Si le problème continue, écrivez-nous à
-              ettorespagnuolo73@gmail.com.
-            </p>
+            <div className="mt-4 rounded-md bg-trait p-4">
+              <p>
+                L'envoi n'a pas fonctionné. Réessayez dans une minute. Si le
+                problème continue, écrivez-nous à ettorespagnuolo73@gmail.com.
+              </p>
+              {detail && (
+                <p className="mt-2 text-sm">Détail technique : {detail}</p>
+              )}
+            </div>
           )}
         </section>
       )}
