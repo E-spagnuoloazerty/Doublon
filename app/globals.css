@@ -5,8 +5,8 @@
   --color-encre: #1c1a17;
   --color-brique: #c2391d;
   --color-trait: #d9d1c0;
-  --font-titre: var(--font-fraunces), Georgia, serif;
-  --font-corps: var(--font-plex), system-ui, sans-serif;
+  --font-titre: "Fraunces Variable", Georgia, serif;
+  --font-corps: "IBM Plex Sans", system-ui, sans-serif;
 }
 
 body {
