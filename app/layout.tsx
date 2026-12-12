@@ -1,19 +1,10 @@
 import type { Metadata } from "next";
-import { Fraunces, IBM_Plex_Sans } from "next/font/google";
-import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
-
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-fraunces",
-  weight: ["600", "800"],
-});
-
-const plex = IBM_Plex_Sans({
-  subsets: ["latin"],
-  variable: "--font-plex",
-  weight: ["400", "500", "600"],
-});
+import "@fontsource-variable/fraunces";
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "./globals.css";
 
 const titre = "Doublon : les logiciels que vous payez et que personne n'utilise";
 const description =
@@ -40,12 +31,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="fr" className={`${fraunces.variable} ${plex.variable}`}>
+    <html lang="fr">
       <body>
-  {children}
-  <Analytics />
-</body>
-
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
