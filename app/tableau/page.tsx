@@ -27,7 +27,7 @@ export default async function Tableau() {
     .single();
 
   const actif = entreprise?.subscription_status === "active";
-  const lienPaiement = `${LIEN_PAIEMENT}?prefilled_email=${encodeURIComponent(
+  const lienPaiement = `${LIEN_PAIEMENT}?client_reference_id=${user.id}&prefilled_email=${encodeURIComponent(
     user.email ?? ""
   )}`;
 
