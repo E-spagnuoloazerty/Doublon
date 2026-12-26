@@ -147,7 +147,7 @@ export default async function Tableau() {
             </label>
             <label className="block">
               Prochain renouvellement (facultatif)
-              <input name="echeance" type="date" className={champ} />
+              <input name="echeance" type="date" className={`${champ} block min-w-0 min-h-[3.25rem] appearance-none`} />
             </label>
             <button
               type="submit"
